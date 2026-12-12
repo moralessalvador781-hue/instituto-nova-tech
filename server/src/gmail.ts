@@ -7,7 +7,7 @@
 //   GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN
 // Sin ellas, la revisión se apaga sola y el creador confirma los pagos
 // a mano desde su panel (decidepayment). El concepto que nos toca es
-// «datos» (exacto, sin correo ni usuario); los montos son $2,300
+// «datos» (exacto, sin correo ni usuario); los montos son $1,840
 // (mensualidad), $14,700 (pago único) y $500 (inglés intermedio).
 // Otros conceptos o montos no se activan solos. Ojo: un pago mensual
 // con inglés extra suma $2,800 y uno único con inglés $15,200: esos
@@ -26,7 +26,7 @@ export type ParsedSpeiNotice = {
 };
 
 const CONCEPT = "datos";
-const AMOUNTS: Record<number, string> = { 2300: "monthly", 14700: "lifetime", 500: "english" };
+const AMOUNTS: Record<number, string> = { 1840: "monthly", 14700: "lifetime", 500: "english" };
 
 let warnedNoCreds = false;
 
@@ -172,7 +172,7 @@ export async function pollSpeiNotices(store: Store): Promise<ParsedSpeiNotice[]>
       if (!parsed) continue;
       if (parsed.concept.toLowerCase() !== CONCEPT) continue;
       const kind = AMOUNTS[parsed.amountMxn];
-      if (!kind) continue; // monto que no cuadra con $2,300, $14,700 ni $500: no se activa solo
+      if (!kind) continue; // monto que no cuadra con $1,840, $14,700 ni $500: no se activa solo
       await store.saveBankNotice({
         messageId: parsed.messageId,
         amountMxn: parsed.amountMxn,

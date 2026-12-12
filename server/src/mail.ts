@@ -16,7 +16,7 @@ export async function sendAccessCodeEmail(to: string, code: string, kind: string
   }
   const plan =
     kind === "monthly"
-      ? "mensualidad de $2,300 MXN"
+      ? "mensualidad de $1,840 MXN"
       : kind === "lifetime"
         ? "pago único de $14,700 MXN"
         : "inglés intermedio de $500 MXN";

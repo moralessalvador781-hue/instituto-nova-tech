@@ -136,3 +136,4 @@ footer.site { text-align: center; color: var(--dim); font-size: 0.9rem; padding:
   .hero h2 { font-size: 1.35rem; }
   .tabs button { font-size: 0.75rem; padding: 0.55rem 0.1rem; }
 }
+.masthead .logo { width: 120px; height: 120px; object-fit: contain; margin-bottom: 0.2rem; }

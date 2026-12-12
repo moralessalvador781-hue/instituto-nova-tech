@@ -2,6 +2,7 @@
 // Pestañas: Programa, Mentor, Empleo, Videos, Práctica, Glosario.
 // Página de venta con inscripción (Stripe/SPEI concepto «datos»),
 // códigos de acceso, tour de bienvenida, panel del creador.
+import { LOGO_DATA_URI } from "./logo-data";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api, type ProgressData, type SaleState } from "./api";
 import { ALL_LESSONS, BASE_MINUTES, MODULES, TOTAL_MINUTES, lessonById, lessonsOfModule } from "./course";
@@ -80,7 +81,7 @@ function SalesPage(props: {
   const [pin, setPin] = useState("");
   const [codeMsg, setCodeMsg] = useState("");
 
-  const amountFor = plan === "monthly" ? 2300 : plan === "lifetime" ? 14700 : 500;
+  const amountFor = plan === "monthly" ? 1840 : plan === "lifetime" ? 14700 : 500;
   const total = amountFor + (addEnglish && plan !== "english" ? 500 : 0);
   const waLink = (text: string) => `https://wa.me/52${sale.whatsapp}?text=${encodeURIComponent(text)}`;
 
@@ -199,7 +200,7 @@ function SalesPage(props: {
         <div className="plan-grid">
           <div className={`plan ${plan === "monthly" ? "selected" : ""}`} onClick={() => setPlan("monthly")}>
             <h3>Mensualidad</h3>
-            <div className="price">$2,300 MXN/mes</div>
+            <div className="price">$1,840 MXN/mes</div>
             <p className="small">Suscripción con tarjeta por Stripe, renovable y cancelable cuando quieras, o transferencia mensual. Acceso completo mientras tu pago esté activo.</p>
           </div>
           <div className={`plan ${plan === "lifetime" ? "selected" : ""}`} onClick={() => setPlan("lifetime")}>
@@ -1476,7 +1477,7 @@ function CreatorView(props: { pin: string; sale: SaleState; onBack: () => void; 
       <button type="button" className="btn-link" onClick={props.onBack}>← Volver a mi curso</button>
       <h1>Administración del instituto</h1>
       <p>
-        Usuario salvador, gratis de por vida: usted entra siempre con su PIN. Precios: mensualidad $2,300 MXN
+        Usuario salvador, gratis de por vida: usted entra siempre con su PIN. Precios: mensualidad $1,840 MXN
         (suscripción Stripe renovable y cancelable), pago único $14,700 MXN (acceso de por vida) e inglés intermedio
         extra $500 MXN al mes. El inglés básico va incluido.
       </p>
@@ -1494,7 +1495,7 @@ function CreatorView(props: { pin: string; sale: SaleState; onBack: () => void; 
         <input id="cr-bank" placeholder="Spin" value={bank} onChange={(e) => setBank(e.target.value)} />
         <label htmlFor="cr-holder">Titular de la cuenta</label>
         <input id="cr-holder" placeholder="Nombre del titular" value={holder} onChange={(e) => setHolder(e.target.value)} />
-        <label htmlFor="cr-sm">Stripe: enlace suscripción mensual $2,300</label>
+        <label htmlFor="cr-sm">Stripe: enlace suscripción mensual $1,840</label>
         <input id="cr-sm" placeholder="https://buy.stripe.com/…" value={stripeMonthly} onChange={(e) => setStripeMonthly(e.target.value)} />
         <label htmlFor="cr-sl">Stripe: enlace pago único $14,700</label>
         <input id="cr-sl" placeholder="https://buy.stripe.com/…" value={stripeLifetime} onChange={(e) => setStripeLifetime(e.target.value)} />
@@ -1712,7 +1713,7 @@ export default function App(): JSX.Element {
     return (
       <div>
         <header className="masthead">
-          <div className="shield">NT</div>
+          <img className="logo" src={LOGO_DATA_URI} alt="Logotipo Instituto Nova Tech" />
           <h1>INSTITUTO <span className="gold">NOVA TECH</span> ®</h1>
           <p>Formación profesional en análisis de datos</p>
         </header>
@@ -1742,7 +1743,7 @@ export default function App(): JSX.Element {
     return (
       <div>
         <header className="masthead">
-          <div className="shield">NT</div>
+          <img className="logo" src={LOGO_DATA_URI} alt="Logotipo Instituto Nova Tech" />
           <h1>INSTITUTO <span className="gold">NOVA TECH</span> ®</h1>
           <p>Formación profesional en análisis de datos</p>
         </header>
@@ -1768,7 +1769,7 @@ export default function App(): JSX.Element {
   return (
     <div>
       <header className="masthead">
-        <div className="shield">NT</div>
+        <img className="logo" src={LOGO_DATA_URI} alt="Logotipo Instituto Nova Tech" />
         <h1>INSTITUTO <span className="gold">NOVA TECH</span> ®</h1>
         <p>Formación profesional en análisis de datos</p>
         <div className="sales-bar" style={{ justifyContent: "center" }}>

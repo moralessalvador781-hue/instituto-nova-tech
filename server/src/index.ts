@@ -8,7 +8,7 @@
 // comunidad, empleo (checklist, CV, postulaciones), garantía de
 // reembolso, diploma y panel del creador.
 //
-// Precios (orden de Salvador, 2026-12-11): mensualidad $2,300 MXN/mes,
+// Precios (orden de Salvador, 2026-12-11): mensualidad $1,840 MXN/mes,
 // pago único $14,700 MXN (de por vida), inglés intermedio extra
 // $500 MXN/mes. Prueba gratis de 24 h desde la primera entrada.
 // El modo venta NO se activa solo: lo enciende el creador desde su
@@ -24,7 +24,7 @@ import { sendAccessCodeEmail } from "./mail.js";
 import { pollSpeiNotices } from "./gmail.js";
 import { askMentor, answerQa, reviewProject, type MentorContext } from "./mentor.js";
 
-export const MONTHLY_PRICE = 2300;
+export const MONTHLY_PRICE = 1840;
 export const LIFETIME_PRICE = 14700;
 export const ENGLISH_PRICE = 500;
 export const MONTHLY_DAYS = 30;
@@ -39,7 +39,7 @@ const store: Store = createStore();
 
 // Enlaces de Stripe ya creados para la escuela (son públicos). Se usan
 // si el panel del creador aún no guardó otros.
-const DEFAULT_STRIPE_LINK_MONTHLY = "https://buy.stripe.com/4gMeVccdP2pZfDZd1y5Ne00";
+const DEFAULT_STRIPE_LINK_MONTHLY = "https://buy.stripe.com/6oU00i2Df6Gf77t6Da5Ne0a";
 const DEFAULT_STRIPE_LINK_LIFETIME = "https://buy.stripe.com/14A7sKcdPfcLezV6Da5Ne01";
 
 // Configuración efectiva de venta: lo guardado en el panel manda. Si
