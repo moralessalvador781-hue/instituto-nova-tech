@@ -1,0 +1,138 @@
+/* Instituto Nova Tech — diseño profesional y serio, como una escuela real.
+   Azul marino #0b1f3a, dorado #c9a86a / #a8842c, títulos Georgia/serif. */
+:root {
+  --navy: #0b1f3a;
+  --navy-dark: #071426;
+  --gold: #c9a86a;
+  --gold-dark: #a8842c;
+  --bg: #f7f4ee;
+  --surface: #ffffff;
+  --surface2: #eef1f5;
+  --text: #1c2733;
+  --dim: #5b6b7c;
+  --border: #d8dee6;
+  --accent: #0b1f3a;
+  --on-accent: #ffffff;
+  --amber: #c9a86a;
+  --amber-bg: #fbf3df;
+  --green-bg: #e2f2e5;
+  --green: #14532d;
+  --red-bg: #fbe4e4;
+  --red: #991b1b;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+}
+h1, h2, h3, .font-display { font-family: Georgia, "Times New Roman", serif; }
+a { color: var(--navy); }
+button { font: inherit; cursor: pointer; }
+input, select, textarea { font: inherit; padding: 0.6rem 0.8rem; border: 1px solid var(--border); border-radius: 10px; width: 100%; background: #fff; }
+textarea { min-height: 110px; resize: vertical; }
+label { font-weight: 600; display: block; margin: 0.7rem 0 0.3rem; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 1rem 6rem; }
+.masthead {
+  background: var(--navy);
+  color: #fff;
+  padding: 1.2rem 1rem 1.4rem;
+  text-align: center;
+  border-bottom: 4px solid var(--gold);
+}
+.masthead .shield {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 54px; height: 54px; border: 2px solid var(--gold); border-radius: 50%;
+  font-family: Georgia, serif; font-weight: bold; font-size: 1.3rem; color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+.masthead h1 { margin: 0; font-size: 1.6rem; letter-spacing: 0.04em; }
+.masthead h1 .gold { color: var(--gold); }
+.masthead p { margin: 0.2rem 0 0; color: #cdd8e6; }
+.hero {
+  background: var(--navy); color: #fff; border-radius: var(--radius);
+  padding: 1.6rem; margin-top: 1.2rem;
+}
+.hero .kicker { color: var(--gold); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; font-size: 0.8rem; }
+.hero h2 { margin: 0.4rem 0; font-size: 1.7rem; line-height: 1.25; }
+.hero p { color: #dbe4ef; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; margin-top: 1rem; }
+.card h2, .card h3 { margin-top: 0; color: var(--navy); }
+.muted { color: var(--dim); }
+.small { font-size: 0.9rem; }
+.error { color: var(--red); font-weight: 600; }
+.ok-msg { color: var(--green); font-weight: 600; }
+.btn-primary {
+  background: var(--navy); color: #fff; border: 2px solid var(--navy);
+  border-radius: 10px; padding: 0.65rem 1.2rem; font-weight: 700;
+}
+.btn-primary:hover { background: var(--navy-dark); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-gold { background: var(--gold); color: var(--navy); border: 2px solid var(--gold); border-radius: 10px; padding: 0.65rem 1.2rem; font-weight: 700; }
+.btn-ghost { background: transparent; color: var(--navy); border: 2px solid var(--navy); border-radius: 10px; padding: 0.5rem 1rem; font-weight: 600; }
+.btn-ghost:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-link { background: none; border: none; color: var(--navy); text-decoration: underline; padding: 0.4rem 0; font-weight: 600; }
+.btn-whatsapp { background: #25d366; color: #083b1c; border: 2px solid #25d366; border-radius: 10px; padding: 0.65rem 1.2rem; font-weight: 700; text-decoration: none; display: inline-block; }
+.plan-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.plan { border: 2px solid var(--border); border-radius: var(--radius); padding: 1.1rem; background: #fff; }
+.plan.selected { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.plan .price { font-family: Georgia, serif; font-size: 1.6rem; font-weight: bold; color: var(--navy); }
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; background: var(--navy); padding: 0.35rem;
+  border-top: 3px solid var(--gold);
+}
+.tabs button {
+  flex: 1; background: transparent; color: #cdd8e6; border: none;
+  padding: 0.6rem 0.2rem; font-weight: 600; font-size: 0.85rem; border-radius: 8px;
+}
+.tabs button.active { background: var(--gold); color: var(--navy); }
+.progress-bar { height: 12px; background: var(--surface2); border-radius: 999px; overflow: hidden; }
+.progress-bar > div { height: 100%; background: var(--gold-dark); }
+.pill { display: inline-block; background: var(--surface2); border-radius: 999px; padding: 0.25rem 0.8rem; font-size: 0.85rem; font-weight: 600; }
+.pill-gold { background: var(--amber-bg); color: var(--gold-dark); }
+.lesson-row { display: flex; gap: 0.7rem; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
+.lesson-row:last-child { border-bottom: none; }
+.lesson-row .num { font-family: Georgia, serif; font-weight: bold; color: var(--gold-dark); min-width: 2rem; }
+.check { color: var(--green); font-weight: bold; }
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: var(--radius); background: #000; }
+pre { background: var(--navy); color: #d7e3f2; padding: 1rem; border-radius: 10px; overflow-x: auto; font-size: 0.9rem; }
+code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+.tip { background: var(--amber-bg); border-left: 4px solid var(--gold); padding: 0.7rem 1rem; border-radius: 8px; }
+.quiz-opt { display: block; width: 100%; text-align: left; margin-top: 0.4rem; padding: 0.6rem 0.9rem; border: 2px solid var(--border); border-radius: 10px; background: #fff; font-weight: 600; }
+.quiz-opt.correct { background: var(--green-bg); border-color: var(--green); }
+.quiz-opt.wrong { background: var(--red-bg); border-color: var(--red); }
+.chat-bubble { max-width: 85%; padding: 0.7rem 1rem; border-radius: 12px; margin: 0.4rem 0; }
+.chat-user { background: var(--navy); color: #fff; margin-left: auto; }
+.chat-mentor { background: var(--surface2); }
+.voice-box { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 0.5rem; }
+.voice-box button { padding: 0.35rem 0.8rem; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-weight: 600; }
+.voice-box button:disabled { opacity: 0.45; cursor: not-allowed; }
+.review-box { background: var(--green-bg); border-radius: var(--radius); padding: 1rem; margin-top: 0.8rem; }
+.grid-2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.stat { background: var(--surface2); border-radius: 10px; padding: 0.8rem; text-align: center; }
+.stat b { font-family: Georgia, serif; font-size: 1.4rem; color: var(--navy); display: block; }
+.sales-bar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.8rem; }
+footer.site { text-align: center; color: var(--dim); font-size: 0.9rem; padding: 1.5rem 1rem 0; }
+.qr-box { border: 2px dashed var(--gold); border-radius: var(--radius); padding: 1.2rem; text-align: center; }
+.tour-backdrop { position: fixed; inset: 0; background: rgba(7, 20, 38, 0.75); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.tour-card { background: #fff; border-radius: var(--radius); border-top: 5px solid var(--gold); max-width: 560px; width: 100%; padding: 1.4rem; max-height: 90vh; overflow-y: auto; }
+.tour-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.tour-kicker { color: var(--gold-dark); font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+.tour-step { color: var(--dim); font-size: 0.9rem; }
+.tour-title { font-family: Georgia, serif; color: var(--navy); margin: 0.5rem 0; }
+.tour-body { margin: 0.5rem 0; }
+.tour-list { margin: 0.5rem 0; padding-left: 1.2rem; }
+.tour-actions { display: flex; justify-content: space-between; gap: 0.8rem; margin-top: 1rem; }
+.diploma-preview { border: 4px double var(--gold); border-radius: 8px; padding: 1.5rem; text-align: center; background: #fff; }
+.diploma-preview h2 { color: var(--navy); letter-spacing: 0.08em; margin: 0.2rem 0; }
+.diploma-preview .seal { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border: 3px solid var(--gold); border-radius: 50%; color: var(--gold-dark); font-family: Georgia, serif; font-weight: bold; font-size: 1.4rem; }
+@media (max-width: 600px) {
+  .hero h2 { font-size: 1.35rem; }
+  .tabs button { font-size: 0.75rem; padding: 0.55rem 0.1rem; }
+}
