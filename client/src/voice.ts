@@ -1,19 +1,33 @@
 // Instituto Nova Tech — voz del mentor Salvador en español.
-// Lee en voz alta con la síntesis de voz del navegador (speechSynthesis),
-// prefiriendo voz masculina en español de México (es-MX; luego es-419 /
-// es-US, luego es-ES). Velocidad 0.98, tono 0.95. Solo suena una lectura
-// a la vez: al reproducir otra, la anterior se detiene. Botones:
-// Escuchar / Pausar / Detener, como en el artefacto original.
+// La voz más amigable y humana que tenga el aparato: se prefieren las
+// voces naturales/neurales en español de México (Google, Microsoft
+// Dalia/Jorge, Paulina en iPhone) y se lee frase por frase con pausas
+// naturales, como una persona, no de corrido como robot. Velocidad y
+// tono naturales (1.0). Solo suena una lectura a la vez.
 let current: SpeechSynthesisUtterance | null = null;
 let onEndCallback: (() => void) | null = null;
 let speakingLabel = "";
+let queueToken = 0;
 
 export function voiceSupported(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }
 
-const MALE_NAMES = ["jorge", "diego", "carlos", "miguel", "juan", "alejandro", "fernando", "ricardo", "raul", "andrés", "andres", "pedro", "luis", "daniel", "sergio", "david"];
-const FEMALE_NAMES = ["paulina", "lucia", "valentina", "mariana", "sofia", "sofía", "carmen", "laura", "andrea", "fernanda", "monica", "mónica", "alejandra", "elena", "rosa"];
+// Voces conocidas por sonar humanas y cálidas en español.
+const WARM_VOICES = [
+  "dalia", // Microsoft Dalia (es-MX, natural)
+  "jorge", // Microsoft Jorge (es-MX, natural)
+  "paulina", // iPhone/iPad (es-MX)
+  "mónica", "monica",
+  "google español",
+  "luciana",
+  "valentina",
+  "camila",
+  "sofía", "sofia",
+  "elena",
+  "diego",
+  "carlos",
+];
 
 function pickVoice(): SpeechSynthesisVoice | null {
   const voices = window.speechSynthesis.getVoices();
@@ -22,12 +36,19 @@ function pickVoice(): SpeechSynthesisVoice | null {
   const scored = es.map((v) => {
     let score = 0;
     const lang = v.lang.toLowerCase();
-    if (lang === "es-mx") score += 10;
-    else if (lang === "es-419" || lang === "es-us") score += 6;
-    else if (lang === "es-es") score += 2;
     const name = v.name.toLowerCase();
-    if (MALE_NAMES.some((n) => name.includes(n))) score += 4;
-    if (FEMALE_NAMES.some((n) => name.includes(n))) score -= 4;
+    if (lang === "es-mx") score += 12;
+    else if (lang === "es-419" || lang === "es-us") score += 7;
+    else if (lang === "es-es") score += 2;
+    // Voces naturales/neurales: suenan a persona, no a robot.
+    if (name.includes("natural") || name.includes("neural")) score += 14;
+    if (name.includes("google")) score += 8;
+    if (name.includes("microsoft")) score += 6;
+    if (name.includes("premium") || name.includes("enhanced") || name.includes("mejorada")) score += 6;
+    const warmIdx = WARM_VOICES.findIndex((n) => name.includes(n));
+    if (warmIdx >= 0) score += 10 - Math.min(warmIdx, 9);
+    // Las voces compactas de Apple suenan metálicas: al final.
+    if (name.includes("compact")) score -= 10;
     return { v, score };
   });
   scored.sort((a, b) => b.score - a.score);
@@ -42,28 +63,46 @@ function cleanText(text: string): string {
     .trim();
 }
 
+// Frase por frase, con su pausa: así respira como una persona.
+function splitSentences(text: string): string[] {
+  const parts = text.match(/[^.!?…]+[.!?…]+["»)]?\s*/g);
+  if (!parts) return [text];
+  const rest = text.slice(parts.join("").length).trim();
+  const out = parts.map((p) => p.trim()).filter(Boolean);
+  if (rest) out.push(rest);
+  return out.length ? out : [text];
+}
+
 export function speakMentor(text: string, label: string, onEnd: () => void): void {
   stopSpeaking();
   const clean = cleanText(text);
   if (!clean) return;
-  const u = new SpeechSynthesisUtterance(clean);
-  u.lang = "es-MX";
-  u.rate = 0.98;
-  u.pitch = 0.95;
+  const token = ++queueToken;
   const voice = pickVoice();
-  if (voice) u.voice = voice;
-  speakingLabel = label;
-  current = u;
-  u.onend = () => {
-    current = null;
-    onEndCallback?.();
-  };
-  u.onerror = () => {
-    current = null;
-    onEndCallback?.();
-  };
+  const sentences = splitSentences(clean);
   onEndCallback = onEnd;
-  window.speechSynthesis.speak(u);
+  speakingLabel = label;
+  sentences.forEach((sentence, i) => {
+    const u = new SpeechSynthesisUtterance(sentence);
+    u.lang = voice?.lang ?? "es-MX";
+    u.rate = 1.0;
+    u.pitch = 1.0;
+    if (voice) u.voice = voice;
+    if (i === sentences.length - 1) {
+      u.onend = () => {
+        if (token !== queueToken) return;
+        current = null;
+        onEndCallback?.();
+      };
+      u.onerror = () => {
+        if (token !== queueToken) return;
+        current = null;
+        onEndCallback?.();
+      };
+    }
+    current = u;
+    window.speechSynthesis.speak(u);
+  });
 }
 
 export function pauseSpeaking(): void {
@@ -77,6 +116,7 @@ export function resumeSpeaking(): void {
 }
 
 export function stopSpeaking(): void {
+  queueToken++;
   window.speechSynthesis.cancel();
   current = null;
 }

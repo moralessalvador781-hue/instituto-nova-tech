@@ -1649,6 +1649,17 @@ export default function App(): JSX.Element {
     if (code) void loadProgress();
   }, [code, loadProgress]);
 
+  // Al fundador no se le pide clave en su teléfono: si ya entró con
+  // su PIN, queda guardado en este aparato y entra directo.
+  useEffect(() => {
+    const savedPin = localStorage.getItem("nova-tech-creator-pin");
+    if (!savedPin) return;
+    api.checkAccess("", savedPin).then((r) => {
+      if (r.access) { setPin(savedPin); setIsCreator(true); }
+      else localStorage.removeItem("nova-tech-creator-pin");
+    }).catch(() => undefined);
+  }, []);
+
   useEffect(() => {
     if (!localStorage.getItem("nova-tech-recorrido-visto")) {
       setShowTour(true);
@@ -1710,7 +1721,7 @@ export default function App(): JSX.Element {
             sale={sale}
             onTour={() => setShowTour(true)}
             onEntered={(c) => { localStorage.setItem("nova-tech-codigo", c); setCode(c); }}
-            onCreator={(p) => { setPin(p); setIsCreator(true); }}
+            onCreator={(p) => { localStorage.setItem("nova-tech-creator-pin", p); setPin(p); setIsCreator(true); }}
           />
           <footer className="site">
             <p><strong>Instituto Nova Tech</strong></p>
@@ -1743,7 +1754,7 @@ export default function App(): JSX.Element {
             <AccessGate
               whatsapp={sale.whatsapp}
               onEntered={(c) => { localStorage.setItem("nova-tech-codigo", c); setCode(c); }}
-              onCreator={(p) => { setPin(p); setIsCreator(true); }}
+              onCreator={(p) => { localStorage.setItem("nova-tech-creator-pin", p); setPin(p); setIsCreator(true); }}
             />
           </section>
         </main>
@@ -1763,7 +1774,7 @@ export default function App(): JSX.Element {
         <div className="sales-bar" style={{ justifyContent: "center" }}>
           <button id="tour-btn" type="button" className="btn-gold" onClick={() => setShowTour(true)}>Ver recorrido de bienvenida</button>
           {isCreator && <button type="button" className="btn-ghost" style={{ color: "#fff", borderColor: "#fff" }} onClick={() => setShowCreator(!showCreator)}>{showCreator ? "← Volver a mi curso (vista previa de venta)" : "Administración del instituto"}</button>}
-          <button type="button" className="btn-ghost" style={{ color: "#fff", borderColor: "#fff" }} onClick={() => { localStorage.removeItem("nova-tech-codigo"); setCode(null); setProgress(null); setIsCreator(false); setPin(null); setShowCreator(false); }}>Salir</button>
+          <button type="button" className="btn-ghost" style={{ color: "#fff", borderColor: "#fff" }} onClick={() => { localStorage.removeItem("nova-tech-codigo"); localStorage.removeItem("nova-tech-creator-pin"); setCode(null); setProgress(null); setIsCreator(false); setPin(null); setShowCreator(false); }}>Salir</button>
         </div>
       </header>
 

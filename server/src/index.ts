@@ -37,6 +37,28 @@ export const TOTAL_PROJECTS = 18;
 const app = express();
 const store: Store = createStore();
 
+// Enlaces de Stripe ya creados para la escuela (son públicos). Se usan
+// si el panel del creador aún no guardó otros.
+const DEFAULT_STRIPE_LINK_MONTHLY = "https://buy.stripe.com/4gMeVccdP2pZfDZd1y5Ne00";
+const DEFAULT_STRIPE_LINK_LIFETIME = "https://buy.stripe.com/14A7sKcdPfcLezV6Da5Ne01";
+
+// Configuración efectiva de venta: lo guardado en el panel manda. Si
+// aún no se guardó nada, la CLABE sale del entorno del servidor
+// (PAYMENT_CLABE), los enlaces de Stripe son los ya creados y el modo
+// venta queda encendido para vender desde el primer día.
+async function effectiveSaleSettings() {
+  const s = await store.getSaleSettings();
+  const neverConfigured = !s.clabe && !s.stripeLinkMonthly && !s.stripeLinkLifetime;
+  return {
+    ...s,
+    clabe: s.clabe || process.env.PAYMENT_CLABE || null,
+    bank: s.bank || "Spin",
+    stripeLinkMonthly: s.stripeLinkMonthly || DEFAULT_STRIPE_LINK_MONTHLY,
+    stripeLinkLifetime: s.stripeLinkLifetime || DEFAULT_STRIPE_LINK_LIFETIME,
+    saleMode: s.saleMode || neverConfigured,
+  };
+}
+
 type Handler = (req: express.Request, res: express.Response) => Promise<void>;
 const wrap = (fn: Handler): express.RequestHandler => (req, res, next) => {
   fn(req, res).catch(next);
@@ -192,7 +214,7 @@ app.use(express.json({ limit: "10mb" })); // 10 MB: margen amplio para textos la
 app.get(
   "/api/state",
   wrap(async (req, res) => {
-    const settings = await store.getSaleSettings();
+    const settings = await effectiveSaleSettings();
     const code = String(req.query.code ?? "");
     const pin = String(req.query.pin ?? "");
     const base = {
@@ -282,7 +304,7 @@ app.post(
     if (method !== "spei" && method !== "stripe") return bad(res, 400, "Método inválido.");
     const extra = englishExtra === true && kind !== "english";
     const amount = priceFor(kind as string, extra);
-    const settings = await store.getSaleSettings();
+    const settings = await effectiveSaleSettings();
     const folio = newFolio();
     const payment = await store.createPayment({
       folio,
