@@ -81,7 +81,7 @@ function SalesPage(props: {
   const [pin, setPin] = useState("");
   const [codeMsg, setCodeMsg] = useState("");
 
-  const amountFor = plan === "monthly" ? 1840 : plan === "lifetime" ? 14700 : 500;
+  const amountFor = plan === "monthly" ? 399 : plan === "lifetime" ? 1499 : 500;
   const total = amountFor + (addEnglish && plan !== "english" ? 500 : 0);
   const waLink = (text: string) => `https://wa.me/52${sale.whatsapp}?text=${encodeURIComponent(text)}`;
 
@@ -200,13 +200,13 @@ function SalesPage(props: {
         <div className="plan-grid">
           <div className={`plan ${plan === "monthly" ? "selected" : ""}`} onClick={() => setPlan("monthly")}>
             <h3>Mensualidad</h3>
-            <div className="price">$1,840 MXN/mes</div>
+            <div className="price">$399 MXN/mes</div>
             <p className="small">Suscripción con tarjeta por Stripe, renovable y cancelable cuando quieras, o transferencia mensual. Acceso completo mientras tu pago esté activo.</p>
           </div>
           <div className={`plan ${plan === "lifetime" ? "selected" : ""}`} onClick={() => setPlan("lifetime")}>
             <h3>Pago único · de por vida</h3>
-            <div className="price">$14,700 MXN</div>
-            <p className="small">Un solo pago y el curso es tuyo de por vida, sin mensualidades. Equivale a unas 6 mensualidades.</p>
+            <div className="price">$1,499 MXN</div>
+            <p className="small">Un solo pago y el curso es tuyo de por vida, sin mensualidades. Precio de lanzamiento: un solo pago y sin mensualidades.</p>
           </div>
           <div className={`plan ${plan === "english" ? "selected" : ""}`} onClick={() => setPlan("english")}>
             <h3>Solo inglés intermedio (extra)</h3>
@@ -1477,8 +1477,8 @@ function CreatorView(props: { pin: string; sale: SaleState; onBack: () => void; 
       <button type="button" className="btn-link" onClick={props.onBack}>← Volver a mi curso</button>
       <h1>Administración del instituto</h1>
       <p>
-        Usuario salvador, gratis de por vida: usted entra siempre con su PIN. Precios: mensualidad $1,840 MXN
-        (suscripción Stripe renovable y cancelable), pago único $14,700 MXN (acceso de por vida) e inglés intermedio
+        Usuario salvador, gratis de por vida: usted entra siempre con su PIN. Precios: mensualidad $399 MXN
+        (suscripción Stripe renovable y cancelable), pago único $1,499 MXN (acceso de por vida) e inglés intermedio
         extra $500 MXN al mes. El inglés básico va incluido.
       </p>
       <p>
@@ -1495,9 +1495,9 @@ function CreatorView(props: { pin: string; sale: SaleState; onBack: () => void; 
         <input id="cr-bank" placeholder="Spin" value={bank} onChange={(e) => setBank(e.target.value)} />
         <label htmlFor="cr-holder">Titular de la cuenta</label>
         <input id="cr-holder" placeholder="Nombre del titular" value={holder} onChange={(e) => setHolder(e.target.value)} />
-        <label htmlFor="cr-sm">Stripe: enlace suscripción mensual $1,840</label>
+        <label htmlFor="cr-sm">Stripe: enlace suscripción mensual $399</label>
         <input id="cr-sm" placeholder="https://buy.stripe.com/…" value={stripeMonthly} onChange={(e) => setStripeMonthly(e.target.value)} />
-        <label htmlFor="cr-sl">Stripe: enlace pago único $14,700</label>
+        <label htmlFor="cr-sl">Stripe: enlace pago único $1,499</label>
         <input id="cr-sl" placeholder="https://buy.stripe.com/…" value={stripeLifetime} onChange={(e) => setStripeLifetime(e.target.value)} />
         <label htmlFor="cr-se">Stripe: enlace inglés intermedio $500/mes</label>
         <input id="cr-se" placeholder="https://buy.stripe.com/…" value={stripeEnglish} onChange={(e) => setStripeEnglish(e.target.value)} />

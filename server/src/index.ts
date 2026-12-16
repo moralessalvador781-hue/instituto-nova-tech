@@ -8,8 +8,8 @@
 // comunidad, empleo (checklist, CV, postulaciones), garantía de
 // reembolso, diploma y panel del creador.
 //
-// Precios (orden de Salvador, 2026-12-11): mensualidad $1,840 MXN/mes,
-// pago único $14,700 MXN (de por vida), inglés intermedio extra
+// Precios de lanzamiento (orden de Salvador, 2026-12-16): mensualidad
+// $399 MXN/mes, pago único $1,499 MXN (de por vida), inglés intermedio extra
 // $500 MXN/mes. Prueba gratis de 24 h desde la primera entrada.
 // El modo venta NO se activa solo: lo enciende el creador desde su
 // panel con su PIN, su CLABE y sus enlaces de Stripe.
@@ -24,8 +24,8 @@ import { sendAccessCodeEmail } from "./mail.js";
 import { pollSpeiNotices } from "./gmail.js";
 import { askMentor, answerQa, reviewProject, type MentorContext } from "./mentor.js";
 
-export const MONTHLY_PRICE = 1840;
-export const LIFETIME_PRICE = 14700;
+export const MONTHLY_PRICE = 399; // precio de lanzamiento aprobado 2026-12-16 (antes $1,840)
+export const LIFETIME_PRICE = 1499; // pago único de lanzamiento (antes $14,700)
 export const ENGLISH_PRICE = 500;
 export const MONTHLY_DAYS = 30;
 export const TRIAL_HOURS = 24;
@@ -39,8 +39,8 @@ const store: Store = createStore();
 
 // Enlaces de Stripe ya creados para la escuela (son públicos). Se usan
 // si el panel del creador aún no guardó otros.
-const DEFAULT_STRIPE_LINK_MONTHLY = "https://buy.stripe.com/6oU00i2Df6Gf77t6Da5Ne0a";
-const DEFAULT_STRIPE_LINK_LIFETIME = "https://buy.stripe.com/14A7sKcdPfcLezV6Da5Ne01";
+const OLD_STRIPE_LINK_MONTHLY = "https://buy.stripe.com/6oU00i2Df6Gf77t6Da5Ne0a"; // cobraba $1,840: retirado
+const OLD_STRIPE_LINK_LIFETIME = "https://buy.stripe.com/14A7sKcdPfcLezV6Da5Ne01"; // cobraba $14,700: retirado
 
 // Configuración efectiva de venta: lo guardado en el panel manda. Si
 // aún no se guardó nada, la CLABE sale del entorno del servidor
@@ -53,8 +53,15 @@ async function effectiveSaleSettings() {
     ...s,
     clabe: s.clabe || process.env.PAYMENT_CLABE || null,
     bank: s.bank || "Spin",
-    stripeLinkMonthly: s.stripeLinkMonthly || DEFAULT_STRIPE_LINK_MONTHLY,
-    stripeLinkLifetime: s.stripeLinkLifetime || DEFAULT_STRIPE_LINK_LIFETIME,
+    // Sin enlace por defecto: los anteriores cobraban los precios
+    // viejos. Crear enlaces nuevos en Stripe ($399/mes y $1,499 único)
+    // y pegarlos en el Panel del creador; mientras tanto se vende por
+    // transferencia SPEI con el monto nuevo. Si el panel guardó el
+    // enlace viejo, también se retira.
+    stripeLinkMonthly:
+      s.stripeLinkMonthly && s.stripeLinkMonthly !== OLD_STRIPE_LINK_MONTHLY ? s.stripeLinkMonthly : null,
+    stripeLinkLifetime:
+      s.stripeLinkLifetime && s.stripeLinkLifetime !== OLD_STRIPE_LINK_LIFETIME ? s.stripeLinkLifetime : null,
     saleMode: s.saleMode || neverConfigured,
   };
 }
@@ -874,12 +881,20 @@ app.use((err: Error, _req: express.Request, res: express.Response, _next: expres
 });
 
 const port = Number(process.env.PORT || 3000);
-store
-  .init()
-  .then(() => {
-    app.listen(port, () => console.log(`Instituto Nova Tech en puerto ${port} (store: ${store.kind})`));
-  })
-  .catch((err) => {
-    console.error("[store] No se pudo iniciar la base de datos:", err);
-    process.exit(1);
-  });
+const storeReady = store.init();
+export { app, storeReady };
+if (process.env.NETLIFY_SERVER_ENTRY === "1") {
+  // Netlify Server: la entrada netlify/server/index.mjs espera
+  // storeReady y exporta la app sin listen(). El barrido SPEI se
+  // dispara desde fuera contra /api/cron/sweep, igual que en Render.
+  storeReady.catch((err) => console.error("[store] No se pudo iniciar la base de datos:", err));
+} else {
+  storeReady
+    .then(() => {
+      app.listen(port, () => console.log(`Instituto Nova Tech en puerto ${port} (store: ${store.kind})`));
+    })
+    .catch((err) => {
+      console.error("[store] No se pudo iniciar la base de datos:", err);
+      process.exit(1);
+    });
+}

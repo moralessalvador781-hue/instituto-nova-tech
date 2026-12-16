@@ -93,7 +93,7 @@ export function buildTourSteps(whatsapp: string): TourStep[] {
     },
     {
       title: "Cómo inscribirse",
-      body: ["$1,840 MXN/mes — Mensualidad, renovable y cancelable cuando quiera.", "$14,700 MXN — Pago único: el curso es suyo de por vida."],
+      body: ["$399 MXN/mes — Mensualidad, renovable y cancelable cuando quiera.", "$1,499 MXN — Pago único: el curso es suyo de por vida."],
       numbered: [
         "Ponga su correo en la página de inscripción y elija cómo pagar.",
         "Pague con tarjeta por Stripe o por transferencia a la CLABE poniendo «datos» en el concepto. Sin folios ni referencias.",

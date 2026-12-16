@@ -50,15 +50,15 @@ venta con Stripe/SPEI (concepto «datos») y códigos de acceso, panel del cread
    banco, su titular y sus 3 enlaces de Stripe, y solo entonces enciende el modo venta.
    **El modo venta está apagado por defecto.**
 
-## Precios y reglas (de la app original, 2026-12-11)
+## Precios y reglas (lanzamiento, 2026-12-16)
 
-- Mensualidad: $2,300 MXN/mes (código con 30 días desde la primera entrada).
-- Pago único: $14,700 MXN (acceso de por vida).
+- Mensualidad: $399 MXN/mes (código con 30 días desde la primera entrada).
+- Pago único: $1,499 MXN (acceso de por vida).
 - Inglés intermedio (extra): $500 MXN/mes. El inglés básico va incluido.
 - Prueba gratis de 24 h desde la primera entrada con el código.
-- Concepto SPEI: «datos» (fijo, sin correo ni usuario). Montos exactos: 2300 / 14700 / 500.
+- Concepto SPEI: «datos» (fijo, sin correo ni usuario). Montos exactos: 399 / 1499 / 500.
   Con varios pagos esperando el mismo monto, el sistema NO activa solo: lo decide el creador.
-  Los montos combinados (mensual + inglés $2,800; único + inglés $15,200) tampoco se activan
+  Los montos combinados (mensual + inglés $899; único + inglés $1,999) tampoco se activan
   solos: los decide el creador desde su panel.
 - Creador: usuario `salvador`, gratis de por vida, con PIN (hash scrypt; la primera vez lo crea).
 - Diploma: exige 34 lecciones + conclusión del proyecto final + 3 proyectos revisados.

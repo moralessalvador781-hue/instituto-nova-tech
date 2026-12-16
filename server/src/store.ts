@@ -72,7 +72,7 @@ export type Payment = {
   email: string;
   studentName: string | null;
   kind: string; // monthly | lifetime | english
-  amount: number; // MXN enteros (1840 / 14700 / 500; +500 si suma inglés intermedio)
+  amount: number; // MXN enteros (399 / 1499 / 500; +500 si suma inglés intermedio)
   method: string | null; // spei | stripe
   status: string; // pending | confirmed | rejected
   accessCode: string | null;
